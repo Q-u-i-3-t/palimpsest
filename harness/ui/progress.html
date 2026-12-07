@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Palimpsest Progress</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="setup-page">
+    <div class="setup-nav"><a href="index.html">← Back</a></div>
+
+    <div class="card">
+      <h2>Your damage so far</h2>
+      <div class="badge-row">
+        <span class="streak-badge" id="scanStreakBadge"></span>
+      </div>
+      <div class="roster-summary" id="aiPricersSummary"></div>
+      <div class="run-row">
+        <button id="exportDataButton" class="button-outline">Export my data (JSON + CSV)</button>
+      </div>
+      <div id="exportStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>Latest scan gaps</h2>
+      <p>Price differences found between your real profile and a fresh one in the most recent scans. No scores, just the gaps.</p>
+      <div id="latestGapsSummary"></div>
+    </div>
+
+  </div>
+<script src="progress.js"></script>
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <span class="app-footer-credit">Designed by <a class="app-footer-link" href="https://github.com/Q-u-i-3-t/" target="_blank" rel="noopener">Qui3t</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

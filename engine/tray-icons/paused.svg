@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- FuckFrankOS tray: PAUSED. 16x16 pixel-art sleepy NEKO cat + pause bars, black on transparent. -->
+  <g fill="#000000">
+    <path d="M3 2h1v1H3zM4 3h1v1H4zM12 2h1v1h-1zM11 3h1v1h-1z"/>
+    <path d="M5 4h6v1H5zM4 5h8v1H4zM3 6h10v4H3zM4 10h8v1H4zM5 11h6v1H5z"/>
+    <!-- closed eyes -->
+    <path d="M5 7h2v1H5zM9 7h2v1H9z"/>
+    <path d="M7 8h2v1H7zM6 9h1v1H6zM9 9h1v1H9z"/>
+    <!-- whiskers -->
+    <path d="M1 7h2v1H1zM13 7h2v1h-2z"/>
+    <!-- pause bars -->
+    <path d="M13 12h1v3h-1zM15 12h1v3h-1z"/>
+  </g>
+</svg>

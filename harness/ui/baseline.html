@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Palimpsest Baseline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="setup-page">
+    <div class="setup-nav"><a href="index.html">← Back</a></div>
+
+    <div class="card card-navy">
+      <span class="scan-icon-tile large playing">
+        <svg width="72" height="72" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 36h36"></path>
+          <g stroke="var(--teal-500)">
+            <path class="bl-bar-1" d="M12 32V22" style="transform-origin:12px 36px"></path>
+            <path class="bl-bar-2" d="M19 32V15" style="transform-origin:19px 36px"></path>
+            <path class="bl-bar-3" d="M26 32V26" style="transform-origin:26px 36px"></path>
+            <path class="bl-bar-4" d="M33 32V18" style="transform-origin:33px 36px"></path>
+          </g>
+          <path class="bl-sweep" d="M24 6v34" stroke-width="1.4" opacity="0.55"></path>
+        </svg>
+      </span>
+      <h2>Baseline scan</h2>
+      <p>Get baseline prices and see what's tracking you—plus a file on what happened.</p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="saveReport" checked>
+        <label for="saveReport">Save results</label>
+      </div>
+
+      <div class="run-row">
+        <button id="runButton" class="button-accent">Scan now</button>
+      </div>
+      <div id="precheckStatus"></div>
+    </div>
+  </div>
+<script src="baseline.js"></script>
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <span class="app-footer-credit">Designed by <a class="app-footer-link" href="https://github.com/Q-u-i-3-t/" target="_blank" rel="noopener">Qui3t</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

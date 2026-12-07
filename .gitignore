@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+dist/
+
+# Local, machine-specific config (never committed — may contain your
+# Chrome profile path / username). See harness/config.ts.
+harness/config.local.js
+
+# Build output
+release/
+
+# Logs
+*.log
+
+# OS / editor cruft
+.DS_Store

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Palimpsest Analysis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="setup-nav"><a href="index.html">← Back</a></div>
+
+  <main>
+    <div class="card">
+      <h2>Persona activity</h2>
+      <div id="personaActivitySummary"></div>
+    </div>
+
+    <div class="card">
+      <h2>Price Trends</h2>
+      <p>Looks at every capture already saved in /baseline and shows how the cheapest price found on each product has moved from run to run — and how the gap between your real profile and a fresh one has changed. Read-only, just reads files already saved.</p>
+      <button id="analyzeButton" class="button-outline">Analyze saved captures</button>
+      <div id="analyzeStatus"></div>
+      <div id="analyzeResults"></div>
+    </div>
+
+    <div class="card">
+      <h2>Third-Party Tracker Analysis</h2>
+      <p>Looks at every capture already saved in /baseline and shows which trackers keep showing up — especially the ones that only appear on your real, logged-in profile and never on the fresh throwaway one. Read-only, just reads files already saved.</p>
+      <button id="trackerAnalyzeButton" class="button-outline">Analyze trackers</button>
+      <div id="trackerAnalyzeStatus"></div>
+      <div id="trackerAnalyzeResults"></div>
+    </div>
+  </main>
+<script src="analysis.js"></script>
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <span class="app-footer-credit">Designed by <a class="app-footer-link" href="https://github.com/Q-u-i-3-t/" target="_blank" rel="noopener">Qui3t</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

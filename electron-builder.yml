@@ -1,0 +1,54 @@
+// electron-builder configuration for Palimpsest.
+//
+// Builds installable packages for macOS (dmg/zip), Windows (NSIS) and
+// Linux (AppImage). Auto-update is disabled in code (lib/auto-update.ts),
+// so there is intentionally no `publish` block -- this config only builds
+// local installers. Add a `publish` block pointing at your own releases
+// repo if you later want auto-update.
+//
+// Usage:
+//   npm run dist            # build for the current OS
+//   npm run dist -- --mac   # target a specific platform
+//
+// The app icon lives at harness/ui/app-icon.png.
+
+appId: com.palimpsest.app
+productName: Palimpsest
+copyright: Palimpsest
+
+directories:
+  output: release
+  buildResources: harness/ui
+
+files:
+  - dist/**/*
+  - package.json
+  - harness/ui/*.html
+  - harness/ui/*.css
+  - harness/ui/*.js
+  - harness/ui/*.png
+  - harness/ui/*.webp
+  - harness/ui/*.json
+  - engine/tray-icons/*.png
+
+mac:
+  target:
+    - dmg
+    - zip
+  icon: harness/ui/app-icon.png
+  category: public.app-category.utilities
+
+win:
+  target:
+    - nsis
+  icon: harness/ui/app-icon.png
+
+linux:
+  target:
+    - AppImage
+  icon: harness/ui/app-icon.png
+  category: Utility
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

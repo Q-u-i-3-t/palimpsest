@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+/*
+ * Palimpsest custom style layer -- a neo-brutalist / terminal look.
+ *
+ * Loaded AFTER styles.css and themes.css. Everything uses theme tokens
+ * (--fg-*, --accent-500, --teal-*, --surface-*, --brand-*) so it recolors
+ * with the theme switcher. The goal: look nothing like the original's soft cards.
+ *
+ * Structural tokens (borders/shadows) are derived from --fg-1 so they stay
+ * visible on both light and dark themes.
+ */
+
+:root {
+  --fx-border: color-mix(in srgb, var(--fg-1) 82%, transparent);
+  --fx-shadow: 5px 5px 0 color-mix(in srgb, var(--fg-1) 20%, transparent);
+  --fx-shadow-sm: 3px 3px 0 color-mix(in srgb, var(--fg-1) 18%, transparent);
+  --fx-radius: 4px;
+  --fx-mono: 'Space Mono', ui-monospace, 'Cascadia Code', monospace;
+}
+
+/* ---- Grid-paper backdrop ---- */
+body {
+  background-color: var(--surface-sunken);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--fg-1) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg-1) 6%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* ---- Type: monospace body, chunky display headings ---- */
+body, button, input, textarea, select {
+  font-family: var(--fx-mono);
+}
+h1, h2, .scan-tile-title, .persona-name, .card-icon-row h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.0;
+  text-transform: uppercase;
+  transform: none;
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--fg-1) 18%, transparent);
+}
+.hero-copy h1 {
+  max-width: 22ch;
+  margin: 0 0 14px 0;
+}
+h2 { text-transform: uppercase; }
+
+/* ---- Hero: hard edge + ticker feel ---- */
+.hero {
+  border-bottom: 3px solid var(--fx-border);
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 40px 44px;
+}
+.hero-logo {
+  transform: none;
+  filter: drop-shadow(3px 3px 0 color-mix(in srgb, var(--fg-1) 18%, transparent));
+  width: 150px;
+  margin: 0 0 18px 0;
+}
+/* Copy takes the left ~65% so the message actually has room to breathe;
+   the portrait sits in the right column (see .hero-portrait-slot). */
+.hero-copy {
+  position: relative;
+  z-index: 1; /* keep menu (z2) clickable */
+  text-align: left;
+  max-width: 62%;
+  margin: 0;
+}
+.hero-copy > p {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 46ch;
+  margin: 0;
+  opacity: 0.9;
+}
+.hero-see-how-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.hero-see-how-link::after { content: ' →'; }
+/* Scale the portrait up to fill the right column and stop it overlapping
+   the copy. */
+.hero-portrait-slot {
+  width: 240px;
+  height: 234px;
+  right: 48px;
+}
+/* On a narrow window, stack: copy full width, portrait hidden. */
+@media (max-width: 640px) {
+  .hero { padding: 32px 24px; min-height: 0; }
+  .hero-copy { max-width: 100%; }
+  .hero-portrait-slot { display: none; }
+}
+
+/* ---- Top menu: chunky terminal button ---- */
+.top-menu-button {
+  border-radius: var(--fx-radius);
+  border: 2px solid var(--fx-border);
+  background: var(--surface-card);
+  color: var(--fg-1);
+  font-family: var(--fx-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: var(--fx-shadow-sm);
+}
+.top-menu-button:hover { background: var(--accent-500); color: var(--fg-on-accent); }
+.top-menu-dropdown {
+  border-radius: var(--fx-radius);
+  border: 2px solid var(--fx-border);
+  box-shadow: var(--fx-shadow);
+}
+.top-menu-dropdown a { font-family: var(--fx-mono); text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.top-menu-dropdown a:hover { background: var(--accent-500); color: var(--fg-on-accent); }
+
+/* ---- Cards: bordered slabs, not soft rounded ---- */
+.card {
+  border-radius: var(--fx-radius);
+  border: 2px solid var(--fx-border);
+  box-shadow: var(--fx-shadow);
+  background: var(--surface-card);
+}
+.card h2 { font-size: 17px; }
+.card-icon-row h2::before {
+  content: '>';
+  color: var(--teal-500);
+  margin-right: 8px;
+}
+
+/* ---- Scan tiles: full-width slabs ---- */
+.scan-tiles-row {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.scan-tile {
+  border-radius: var(--fx-radius);
+  border: 2px solid var(--fx-border);
+  box-shadow: var(--fx-shadow-sm);
+  background: var(--surface-card);
+  position: relative;
+}
+.scan-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--fg-1) 22%, transparent);
+}
+.scan-tile-title { font-size: 14px; }
+
+/* ---- Buttons: chunky, uppercase, hard shadow, press on click ---- */
+button { border-radius: var(--fx-radius); font-family: var(--fx-mono); }
+.button-accent,
+.button-outline {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  border: 2px solid var(--fx-border);
+  transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.1s ease;
+}
+.button-accent {
+  background: var(--accent-500);
+  color: var(--fg-on-accent);
+  box-shadow: var(--fx-shadow-sm);
+}
+.button-outline {
+  background: var(--surface-card);
+  color: var(--fg-1);
+  box-shadow: var(--fx-shadow-sm);
+}
+.button-accent:hover,
+.button-outline:hover { transform: translate(-1px, -1px); }
+.button-accent:active,
+.button-outline:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 transparent;
+}
+#confuserButton {
+  font-size: 16px;
+  padding: 13px 26px;
+  letter-spacing: 0.08em;
+}
+.card-navy .button-outline {
+  background: transparent;
+  color: var(--fg-on-brand);
+  border-color: rgba(255,255,255,0.5);
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+}
+
+/* ---- Persona tiles: little stickers ---- */
+.persona-buttons { gap: 10px; }
+.persona-buttons button {
+  border-radius: var(--fx-radius);
+  border: 2px solid var(--fx-border);
+  box-shadow: var(--fx-shadow-sm);
+  background: var(--surface-card);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.persona-buttons button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--fg-1) 22%, transparent);
+}
+.persona-icon-tile { border-radius: var(--fx-radius); }
+
+/* ---- Inputs: hard-edged ---- */
+input[type="text"], input[type="number"], input[type="url"], input[type="search"], textarea, select {
+  border-radius: var(--fx-radius);
+  border: 2px solid var(--fx-border);
+  background: var(--surface-card);
+  color: var(--fg-1);
+  font-family: var(--fx-mono);
+}
+/* The dropdown options render in the OS popup, which follows the select's
+   own colors -- set them explicitly so options aren't black-on-dark. */
+select option {
+  background: var(--surface-card);
+  color: var(--fg-1);
+}
+input[type="checkbox"], input[type="radio"] {
+  /* Custom hard-edged controls so they match the dark neo-brutalist look
+     instead of the OS default (which renders light/black and clashes). */
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid var(--fx-border);
+  background: var(--surface-card);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+}
+input[type="radio"] { border-radius: 999px; }
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background: var(--accent-500);
+  border-color: var(--accent-500);
+}
+/* Checkmark (checkbox) */
+input[type="checkbox"]:checked::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 3px solid var(--fg-on-accent);
+  border-bottom: 3px solid var(--fg-on-accent);
+  transform: translateY(-1px) rotate(-45deg);
+}
+/* Dot (radio) */
+input[type="radio"]:checked::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fg-on-accent);
+}
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Footer ---- */
+.app-footer {
+  border-top: 2px solid var(--fx-border);
+  margin-top: 24px;
+  background: var(--surface-sunken);
+}
+.app-footer-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-footer-credit {
+  font-family: var(--fx-mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.app-footer-link {
+  font-family: var(--fx-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--teal-500);
+  text-decoration: none;
+}
+.app-footer-link:hover { color: var(--accent-500); }
+
+/* ---- Pause everything: full-width, centered, red "stop" button ---- */
+#pauseAllButton {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #d13c3c;
+  border: 2px solid #ff6b6b;
+  box-shadow: var(--fx-shadow-sm);
+}
+#pauseAllButton:hover { background: #e04848; transform: translate(-1px, -1px); }
+#pauseAllButton:active { transform: translate(3px, 3px); box-shadow: 0 0 0 transparent; }
+/* When paused, the button becomes the green "resume" action. */
+#pauseAllButton.paused {
+  color: var(--fg-on-accent);
+  background: var(--accent-500);
+  border-color: var(--accent-500);
+}
+
+/* ---- Status text in mono ---- */
+#confuserStatus, #analyzeStatus, #trackerAnalyzeStatus, #saveStatus, #personaRunStatus,
+#scanResultStatus, #precheckStatus,
+#exportStatus, #saveStatus, #adClickIntensity {
+  font-family: var(--fx-mono);
+}
+
+/* ---- Selection ---- */
+::selection { background: var(--accent-500); color: var(--fg-on-accent); }

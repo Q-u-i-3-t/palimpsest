@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Palimpsest Settings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="setup-page">
+    <div class="setup-nav"><a href="index.html">← Back</a></div>
+
+    <div class="card">
+      <h2>Point it at your Chrome</h2>
+      <p>Palimpsest reads your real Chrome profile to measure your baseline prices. Tell it where that profile lives — this only needs to be done once.</p>
+      <p class="setup-tip">Not sure what to put here? Open Chrome, go to <code>chrome://version</code>, and find <strong>Profile Path</strong> — it'll look something like <code>/Users/you/Library/Application Support/Google/Chrome/Default</code>. Everything up to the last folder goes in "Chrome profile folder" below; that last folder name (usually "Default") goes in "Which profile inside it?".</p>
+
+      <div class="field-row">
+        <label class="field" for="profileDir">
+          <span>Chrome profile folder</span>
+          <input type="text" id="profileDir" placeholder="~/.config/google-chrome">
+        </label>
+        <label class="field" for="profileDirName">
+          <span>Which profile inside it?</span>
+          <input type="text" id="profileDirName" placeholder="Default">
+        </label>
+      </div>
+
+      <div class="run-row">
+        <button id="detectButton" class="button-outline small" type="button">Auto-detect</button>
+        <button id="saveButton" class="button-accent">Save</button>
+        <div id="saveStatus"></div>
+      </div>
+
+      <div class="setup-success" id="setupSuccess">
+        Saved. <a href="index.html">Continue to scanning →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Background Mode</h2>
+      <p>Runs personas on their own while you're away from the computer. 2 times, 5 times, 10 times, or like 100 times a day. Each run picks one persona at random and starts a random while after the computer goes idle. Off by default.</p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="autorunEnabled">
+        <label for="autorunEnabled">Run automatically in the background</label>
+      </div>
+
+      <div class="runs-per-day-row" role="radiogroup" aria-label="How many times a day">
+        <span class="runs-per-day-title">How many times a day</span>
+        <label><input type="radio" name="runsPerDay" value="2"> 2x</label>
+        <label><input type="radio" name="runsPerDay" value="5"> 5x</label>
+        <label><input type="radio" name="runsPerDay" value="10"> 10x</label>
+        <label><input type="radio" name="runsPerDay" value="98"> 98x</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ad-click pollution (opt-in)</h2>
+      <p>Off by default. When enabled, personas "click" a fraction of the ad iframes they encounter, AdNauseam-style, so the ad profile built about you becomes noise. This is the aggressive option: it costs advertisers and publishers money and some sites may treat it as click fraud. Only turn it on if you want that.</p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="adClickEnabled">
+        <label for="adClickEnabled">Click a fraction of ads in the background</label>
+      </div>
+
+      <div class="field-row" style="margin-top: 10px;">
+        <label class="field" for="adClickIntensity">
+          <span>Fraction of ads to click (0-100%)</span>
+          <input type="number" id="adClickIntensity" min="0" max="100" step="5" value="15">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Theme</h2>
+      <p>Pick a look. Applies instantly and is remembered on this machine.</p>
+      <div class="field-row">
+        <label class="field" for="themeSelect">
+          <span>Color theme</span>
+          <select id="themeSelect">
+            <option value="dracula">Dracula</option>
+            <option value="matte-black">Matte Black</option>
+            <option value="vantablack">Vantablack</option>
+            <option value="catppuccin">Catppuccin (Mocha)</option>
+            <option value="tokyo-night">Tokyo Night</option>
+            <option value="gruvbox">Gruvbox</option>
+            <option value="nord">Nord</option>
+            <option value="everforest">Everforest</option>
+            <option value="kanagawa">Kanagawa</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+<script src="settings.js"></script>
+<footer class="app-footer">
+  <div class="app-footer-inner">
+    <span class="app-footer-credit">Designed by <a class="app-footer-link" href="https://github.com/Q-u-i-3-t/" target="_blank" rel="noopener">Qui3t</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
